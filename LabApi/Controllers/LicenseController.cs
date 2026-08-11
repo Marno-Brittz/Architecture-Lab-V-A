@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using LabApi.Models;
+
+namespace LabApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class LicenseController : ControllerBase
+    {
+        private readonly LicenseContext _context;
+
+        public LicenseController(LicenseContext context)
+        {
+            _context = context;
+        }
+
+        // GET: api/License
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<LicenseItem>>> GetLicenseItems()
+        {
+            return await _context.LicenseItems.ToListAsync();
+        }
+
+        // GET: api/License/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<LicenseItem>> GetLicenseItem(long id)
+        {
+            var licenseItem = await _context.LicenseItems.FindAsync(id);
+
+            if (licenseItem == null)
+            {
+                return NotFound();
+            }
+
+            return licenseItem;
+        }
+
+        // PUT: api/License/5
+        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutLicenseItem(long id, LicenseItem licenseItem)
+        {
+            if (id != licenseItem.Id)
+            {
+                return BadRequest();
+            }
+
+            _context.Entry(licenseItem).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!LicenseItemExists(id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return NoContent();
+        }
+
+        // POST: api/License
+        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [HttpPost]
+        public async Task<ActionResult<LicenseItem>> PostLicenseItem(LicenseItem licenseItem)
+        {
+            _context.LicenseItems.Add(licenseItem);
+            await _context.SaveChangesAsync();
+
+            return CreatedAtAction("GetLicenseItem", new { id = licenseItem.Id }, licenseItem);
+        }
+
+        // DELETE: api/License/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLicenseItem(long id)
+        {
+            var licenseItem = await _context.LicenseItems.FindAsync(id);
+            if (licenseItem == null)
+            {
+                return NotFound();
+            }
+
+            _context.LicenseItems.Remove(licenseItem);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        private bool LicenseItemExists(long id)
+        {
+            return _context.LicenseItems.Any(e => e.Id == id);
+        }
+    }
+}
