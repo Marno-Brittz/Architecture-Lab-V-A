@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "l9l0WY19Nbk=",
+  "dgSpecHash": "d7BSieYJArk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
+  "projectFilePath": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\marno\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.10\\microsoft.aspnetcore.openapi.10.0.10.nupkg.sha512",
     "C:\\Users\\marno\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.10\\microsoft.entityframeworkcore.10.0.10.nupkg.sha512",
@@ -28,9 +28,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
-      "projectPath": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
+      "projectPath": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
+      "filePath": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"
