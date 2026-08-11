@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj": {}
+    "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj": {}
   },
   "projects": {
-    "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj": {
+    "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
+        "projectUniqueName": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
         "projectName": "LabApi",
-        "projectPath": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
+        "projectPath": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\LabApi.csproj",
         "packagesPath": "C:\\Users\\marno\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\obj\\",
+        "outputPath": "C:\\Users\\marno\\OneDrive\\Documents\\GitHub\\Architecture Lab V-A\\LabApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -58,6 +58,16 @@
               "version": "[10.0.10, )"
             },
             "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
               "version": "[10.0.10, )"
             },
