@@ -22,7 +22,7 @@ namespace LabApi.Migrations
 
             modelBuilder.Entity("LabApi.Models.LicenseItem", b =>
                 {
-                    b.Property<long>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 

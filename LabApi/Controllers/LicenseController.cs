@@ -29,8 +29,9 @@ namespace LabApi.Controllers
 
         // GET: api/License/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<LicenseItem>> GetLicenseItem(long id)
+        public async Task<ActionResult<LicenseItem>> GetLicenseItem([FromRoute]int id)
         {
+            
             var licenseItem = await _context.LicenseItems.FindAsync(id);
 
             if (licenseItem == null)
@@ -44,7 +45,7 @@ namespace LabApi.Controllers
         // PUT: api/License/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutLicenseItem(long id, LicenseItem licenseItem)
+        public async Task<IActionResult> PutLicenseItem([FromRoute]int id, LicenseItem licenseItem)
         {
             if (id != licenseItem.Id)
             {
@@ -85,7 +86,7 @@ namespace LabApi.Controllers
 
         // DELETE: api/License/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteLicenseItem(long id)
+        public async Task<IActionResult> DeleteLicenseItem([FromRoute]int id)
         {
             var licenseItem = await _context.LicenseItems.FindAsync(id);
             if (licenseItem == null)
@@ -99,7 +100,7 @@ namespace LabApi.Controllers
             return NoContent();
         }
 
-        private bool LicenseItemExists(long id)
+        private bool LicenseItemExists(int id)
         {
             return _context.LicenseItems.Any(e => e.Id == id);
         }
