@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LabApi.Models;
 using System.Globalization;
+using SQLitePCL;
+using Namotion.Reflection;
 
 namespace LabApi.Controllers
 {
@@ -25,6 +27,7 @@ namespace LabApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<LicenseItem>>> GetLicenseItems()
         {
+            //await OnUpdate();
             return await _context.LicenseItems.ToListAsync();
         }
 
@@ -34,6 +37,7 @@ namespace LabApi.Controllers
         {
             
             var licenseItem = await _context.LicenseItems.FindAsync(id);
+            //await OnUpdate();
 
             if (licenseItem == null)
             {
@@ -61,6 +65,7 @@ namespace LabApi.Controllers
             try
             {
                 await _context.SaveChangesAsync();
+              //  await OnUpdate();
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -84,9 +89,10 @@ namespace LabApi.Controllers
         {
             var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
             licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
-            
+
             _context.LicenseItems.Add(licenseItem);
             await _context.SaveChangesAsync();
+            //await OnUpdate();
 
             return CreatedAtAction("GetLicenseItem", new { id = licenseItem.Id }, licenseItem);
         }
@@ -103,6 +109,7 @@ namespace LabApi.Controllers
 
             _context.LicenseItems.Remove(licenseItem);
             await _context.SaveChangesAsync();
+           // await OnUpdate();
 
             return NoContent();
         }
@@ -111,5 +118,27 @@ namespace LabApi.Controllers
         {
             return _context.LicenseItems.Any(e => e.Id == id);
         }
+
+        /*private async Task<IActionResult> OnUpdate()
+        { |ISaveChangesInterceptor|
+            var Context = 
+            var LicenseList = licenseContext.LicenseItems.ToArray();
+            for(int i = 0;i < licenseContext.LicenseItems.Count(); i++)
+            {
+                var LicenseDate = LicenseList[i].ExpDate;
+                var Item = LicenseList[0];
+
+                if(LicenseDate > DateTime.Now)
+                {
+                    Item.IsActive = false;
+                    licenseContext.Entry(Item).State = EntityState.Modified;
+                }
+                
+            }
+            await licenseContext.SaveChangesAsync();
+            
+            return  NoContent();
+        }
+        */
     }
 }
