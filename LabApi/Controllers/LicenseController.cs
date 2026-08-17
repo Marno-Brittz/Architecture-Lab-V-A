@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LabApi.Models;
+using System.Globalization;
 
 namespace LabApi.Controllers
 {
@@ -52,6 +53,9 @@ namespace LabApi.Controllers
                 return BadRequest();
             }
 
+            var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
+            licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+
             _context.Entry(licenseItem).State = EntityState.Modified;
 
             try
@@ -78,6 +82,9 @@ namespace LabApi.Controllers
         [HttpPost]
         public async Task<ActionResult<LicenseItem>> PostLicenseItem(LicenseItem licenseItem)
         {
+            var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
+            licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+            
             _context.LicenseItems.Add(licenseItem);
             await _context.SaveChangesAsync();
 
