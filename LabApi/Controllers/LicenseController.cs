@@ -27,7 +27,7 @@ namespace LabApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<LicenseItem>>> GetLicenseItems()
         {
-            //await OnUpdate();
+            await OnChange();
             return await _context.LicenseItems.ToListAsync();
         }
 
@@ -37,7 +37,7 @@ namespace LabApi.Controllers
         {
             
             var licenseItem = await _context.LicenseItems.FindAsync(id);
-            //await OnUpdate();
+            await OnChange();
 
             if (licenseItem == null)
             {
@@ -57,15 +57,14 @@ namespace LabApi.Controllers
                 return BadRequest();
             }
 
-            var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
-            licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+            licenseItem.ExpDate = FormatDate(licenseItem);
 
             _context.Entry(licenseItem).State = EntityState.Modified;
 
             try
             {
                 await _context.SaveChangesAsync();
-              //  await OnUpdate();
+                await OnChange();
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -87,12 +86,11 @@ namespace LabApi.Controllers
         [HttpPost]
         public async Task<ActionResult<LicenseItem>> PostLicenseItem(LicenseItem licenseItem)
         {
-            var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
-            licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+            licenseItem.ExpDate = FormatDate(licenseItem);
 
             _context.LicenseItems.Add(licenseItem);
             await _context.SaveChangesAsync();
-            //await OnUpdate();
+            await OnChange();
 
             return CreatedAtAction("GetLicenseItem", new { id = licenseItem.Id }, licenseItem);
         }
@@ -109,7 +107,7 @@ namespace LabApi.Controllers
 
             _context.LicenseItems.Remove(licenseItem);
             await _context.SaveChangesAsync();
-           // await OnUpdate();
+            await OnChange();
 
             return NoContent();
         }
@@ -119,26 +117,31 @@ namespace LabApi.Controllers
             return _context.LicenseItems.Any(e => e.Id == id);
         }
 
-        /*private async Task<IActionResult> OnUpdate()
-        { |ISaveChangesInterceptor|
-            var Context = 
-            var LicenseList = licenseContext.LicenseItems.ToArray();
-            for(int i = 0;i < licenseContext.LicenseItems.Count(); i++)
+        private async Task OnChange()
+        {  
+            
+            var LicenseList = await _context.LicenseItems.Where(x => x.IsActive && x.ExpDate <= DateTime.Now).ToArrayAsync();
+            for(int i = 0;i < LicenseList.Length; i++)
             {
-                var LicenseDate = LicenseList[i].ExpDate;
-                var Item = LicenseList[0];
-
-                if(LicenseDate > DateTime.Now)
-                {
-                    Item.IsActive = false;
-                    licenseContext.Entry(Item).State = EntityState.Modified;
-                }
+                var Item = LicenseList[i];
+                
+                Item.IsActive = false;
+                _context.Entry(Item).State = EntityState.Modified;
+                
                 
             }
-            await licenseContext.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             
-            return  NoContent();
+            
         }
-        */
+        
+
+        private static DateTime FormatDate(LicenseItem licenseItem)
+        {
+            var dateString = (licenseItem.ExpDate).ToString("dd/MM/yyyy");
+            licenseItem.ExpDate = DateTime.ParseExact(dateString,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+            return licenseItem.ExpDate;
+        }
+
     }
 }
